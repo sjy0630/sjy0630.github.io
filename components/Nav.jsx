@@ -1,9 +1,9 @@
 const sections = [
   { id: "about", key: "about", desktopOnly: true },
   { id: "experience", key: "experience", mid: true },
-  { id: "publications", key: "publications", desktopOnly: true },
   { id: "research", key: "research" },
   { id: "projects", key: "projects" },
+  { id: "publications", key: "publications", desktopOnly: true },
   { id: "honors", key: "honors", narrow: true },
   { id: "writing", key: "notes", desktopOnly: true, needsPosts: true },
 ];

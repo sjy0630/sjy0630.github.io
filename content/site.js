@@ -14,9 +14,9 @@ export const site = {
     sections: {
       about: "About",
       experience: "Education & Experience",
-      publications: "Publications",
       research: "Research",
       projects: "Selected Projects",
+      publications: "Publications",
       honors: "Honors & Awards",
       notes: "Notes",
     },
@@ -142,6 +142,12 @@ export const site = {
       meta: "Introduction to Embodied Intelligence, Fudan University · Python, YOLOv5, OpenCV, FunASR",
       link: "https://github.com/sjy0630/SmallCar_pro",
       desc: "Co-developed a PC-side perception and closed-loop control pipeline communicating with a Raspberry Pi vehicle over HTTP, integrating YOLOv5 object detection, OpenCV frame-to-frame tracking between sparser detection frames to reduce latency, PID steering, and speech commands via Silero VAD and SenseVoice/FunASR.",
+    },
+    {
+      title: "fdu-cli: Command-Line Tools for Fudan Campus Services",
+      meta: "Open-source project · Node.js, MCP",
+      link: "https://github.com/sjy0630/fdu-cli",
+      desc: "Built a read-only CLI and MCP server that give AI assistants structured access to Fudan University services, including class schedules, assignment deadlines, exams, course recordings, available classrooms, and library loans.",
     },
   ],
 

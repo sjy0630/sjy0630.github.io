@@ -27,7 +27,6 @@ export default function HomePage({ site }) {
           <main className="rise min-w-0 space-y-14 sm:space-y-16" style={{ animationDelay: "60ms" }}>
             <About site={site} />
             <Experience site={site} />
-            <Publications site={site} />
             <EntriesSection
               id="research"
               title={site.ui.sections.research}
@@ -40,6 +39,7 @@ export default function HomePage({ site }) {
               items={site.projects}
               site={site}
             />
+            <Publications site={site} />
             <Honors site={site} />
             <Writing site={site} />
           </main>

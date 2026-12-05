@@ -15,9 +15,9 @@ export const siteZh = {
     sections: {
       about: "个人简介",
       experience: "教育与经历",
-      publications: "发表论文",
       research: "科研经历",
       projects: "代表项目",
+      publications: "发表论文",
       honors: "荣誉奖项",
       notes: "学习笔记",
     },
@@ -139,6 +139,12 @@ export const siteZh = {
       meta: "具身智能引论课程项目 · Python, YOLOv5, OpenCV, FunASR",
       link: site.projects[2].link,
       desc: "合作搭建树莓派小车的 PC 端感知与闭环控制流程，通过 HTTP 与车端通信；集成 YOLOv5 目标检测、检测间隔的 OpenCV 逐帧跟踪（降低感知延迟）、PID 转向控制，以及基于 Silero VAD 与 SenseVoice/FunASR 的语音指令与模式切换。",
+    },
+    {
+      title: "fdu-cli：复旦校园服务命令行工具",
+      meta: "开源项目 · Node.js, MCP",
+      link: site.projects[3].link,
+      desc: "开发复旦校园服务的只读命令行工具和 MCP 服务，让 AI 助手能够查询课表、作业截止时间、考试安排、课程回放、空闲教室和图书馆借阅记录，并获取结构化结果。",
     },
   ],
 
