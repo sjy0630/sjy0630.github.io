@@ -1,6 +1,5 @@
 // ============================================================
-//  ✏️  中文版内容（对应 /zh/ 页面）。结构和 site.js 完全一样，
-//  改英文版时记得同步改这里。留空 "" 的项不会显示。
+//  中文版内容（对应 /zh/ 页面），结构与 site.js 一致。
 // ============================================================
 
 import { site } from "@/content/site";
@@ -14,16 +13,19 @@ export const siteZh = {
 
   ui: {
     sections: {
-      about: "关于", now: "近况", projects: "项目", honors: "荣誉",
-      life: "爱好", notes: "笔记", contact: "联系",
+      about: "个人简介",
+      experience: "教育与经历",
+      publications: "发表论文",
+      research: "科研经历",
+      projects: "代表项目",
+      honors: "荣誉奖项",
+      notes: "学习笔记",
     },
-    seeProjects: "项目经历 ↓",
-    email: "邮箱",
-    cv: "简历",
-    toolkit: "常用工具",
-    updated: "更新于",
-    contactTitle: "",
-    contactText: "对体系结构、AI 硬件或芯片设计方向感兴趣，或者有合作、交流的想法，欢迎发邮件联系我。",
+    interestsLabel: "研究方向",
+    publicationsPlaceholder: "Coming soon.",
+    cv: "个人简历 (PDF)",
+    code: "代码",
+    clickToZoom: "点击图片可放大查看",
     backToTop: "回到顶部 ↑",
     backHome: "← 返回首页",
     homeHref: "#top",
@@ -33,108 +35,119 @@ export const siteZh = {
   },
 
   title: "苏姜禹 · Jiangyu Su",
-  description: "苏姜禹，复旦大学集成电路专业本科生。关注计算机体系结构、数字芯片设计与 AI 加速器。",
+  description:
+    "苏姜禹，复旦大学微电子专业本科生。研究兴趣：计算机体系结构、数字芯片设计与 AI 加速器。",
 
-  intro: "复旦大学集成电路专业本科生（2025 级），关注计算机体系结构、数字芯片设计和 AI 加速器。",
-
-  location: "中国上海",
+  // 左侧个人信息栏（简洁克制）
+  role: "微电子专业本科生",
   affiliation: "复旦大学",
-  currently: "目前关注：AI 加速器与软硬件协同",
-  interests: ["AI 加速器", "软硬件协同", "计算机体系结构", "数字芯片设计", "忆阻器", "因果学习"],
+  location: "中国上海",
 
+  socials: site.socials,
+
+  // 右侧正文 — 个人简介与研究方向
   about: [
-    "我是复旦大学集成电路与微纳电子创新学院 2025 级本科生。目前的兴趣主要在计算机体系结构、数字芯片设计和 AI 硬件加速，尤其是算法和硬件怎样配合，才能把模型高效地跑在芯片上。",
-    "科研上，我参与过二维材料忆阻器的物理建模与仿真器开发，以及基于 Transformer 的因果推断研究。课外在自学 CS61C（计算机体系结构）和 MIT 6.5940（高效 AI 计算），同时开始学习 CUDA 和 GPU 体系结构。",
-    "这个网站用来整理我做过的项目和学习记录，会持续更新。",
+    "我是复旦大学微电子专业本科生。目前主要关注计算机体系结构、数字芯片设计与 AI 硬件加速，重点探索算法、数据流与微架构如何协同设计，使模型在芯片上高效执行。",
+    "科研方面，我参与了二维材料忆阻器的电热与随机紧凑物理建模及仿真器开发，以及基于 Transformer 的因果推断与主动实验设计研究。课外正在自学 CS61C（计算机体系结构）与 MIT 6.5940（高效 AI 计算），并学习 CUDA 编程与 GPU 体系结构。课余喜欢魔术、吉他、天文与游泳。",
   ],
 
-  toolkit: ["Python", "PyTorch", "Verilog", "Vivado", "Linux", "Git", "GPU 服务器"],
+  interests: [
+    "计算机体系结构",
+    "数字芯片设计",
+    "AI 加速器与软硬件协同",
+    "新型非易失存储器 / 忆阻器建模",
+  ],
 
-  nowUpdated: "2026 年 11 月",
-  now: [
+  // 右侧正文 — 教育与经历（后续实习等经历可直接在此追加）
+  experience: [
     {
-      label: "学习",
-      title: "AI 加速器与软硬件协同",
-      desc: "在学习模型结构、数据流、编译和微架构之间的关系，以及访存为什么常常比计算更容易成为瓶颈。做过一些小实验，比如测试不同数值精度下的 GPU 矩阵乘法性能。",
+      org: "复旦大学",
+      period: "2025.09 – 至今",
+      role: "微电子专业本科生 · 集成电路与微纳电子创新学院",
+      detail: "GPA：4.00 / 4.00 · 专业排名第 1（预计 2029 年毕业）",
     },
     {
-      label: "研究",
-      title: "Transformer 因果推断与主动实验设计",
-      desc: "研究模型能否从离线数据中学到因果规律，并自己决定下一步做什么实验。我主要负责数据生成、模型训练和评估。",
-    },
-    {
-      label: "建模",
-      title: "VULCAN-2D",
-      desc: "物理建模部分已基本完成，接下来要用更多实验数据校准模型。",
+      org: "香港理工大学（The Hong Kong Polytechnic University）",
+      period: "2026 暑期",
+      role: "暑期学校（Summer School）",
+      detail: "",
     },
   ],
 
+  // 右侧正文 — 发表论文（为空时显示 Coming soon.）
+  publications: [],
+
+  // 右侧正文 — 科研经历
+  research: [
+    {
+      title: "VULCAN-2D：二维材料忆阻器物理紧凑建模与仿真",
+      period: "2026 – 至今",
+      meta: "复旦大学曦源计划本科生科研项目 · 指导老师：朱凯晨",
+      link: site.research[0].link,
+      desc: "开发面向二维 h-BN / CMOS 1T1M 忆阻器的统一电热耦合与随机紧凑建模框架及仿真器，刻画导电细丝演化、电荷输运、焦耳热效应与循环间/器件间变异性，在单器件、多栅压 1T1M 以及未见交叉阵列单元上完成跨电路验证。",
+      figures: [
+        {
+          src: "/images/vulcan-2d.jpg",
+          alt: "VULCAN-2D 面向二维 h-BN / CMOS 1T1M 忆阻器的 12 参数电热与随机紧凑模型跨电路及阵列零样本验证结果",
+          caption:
+            "VULCAN-2D 跨电路多栅压 I–V 统一拟合、交叉阵列零样本迁移与循环间变异性（C2C）包络验证。",
+        },
+      ],
+    },
+    {
+      title: "Causal Transformer：主动因果发现与实验设计",
+      period: "2026 – 至今",
+      meta: "复旦大学本科生科研项目",
+      link: "",
+      desc: "研究未知多变量因果图上的 Transformer 策略学习与分布外泛化，探索模型能否从离线轨迹中推断潜在因果结构并自主选择信息量更高的干预实验。负责合成环境数据生成、PyTorch 模型训练，以及捷径学习与闭环分布偏移的受控实验分析。",
+    },
+  ],
+
+  // 右侧正文 — 代表项目
   projects: [
     {
-      title: "VULCAN-2D",
-      status: "科研 · 开源",
-      kind: "open",
-      desc: "曦源计划项目，开发面向二维材料忆阻器的多尺度物理建模与仿真器。模型涵盖导电细丝演化、电荷输运、焦耳热和器件变异性，我参与了数值建模、I–V 仿真和变异性分析。",
-      note: "体会：模型能拟合数据，不代表它解释了真实的物理机制，还需要实验数据来检验。",
-      tags: ["忆阻器", "物理建模", "仿真"],
+      title: "AEC GPGPU：自定义 128-bit 指令集 GPGPU 设计",
+      period: "2026.07",
+      meta: "Agentic4Systems 暑期学校设计竞赛（赛道 B）· 三等奖",
       link: site.projects[0].link,
+      desc: "三人组队在四天内基于自定义 128-bit 定长指令集完成 GPGPU 设计。参与完整硬件流程：CModel 参考模型编写、Verilog RTL 实现、RTL 与 CModel 协同对齐验证，以及基于 ASAP7 7 nm 工艺流程的综合与 PPA 优化。",
     },
     {
-      title: "Causal Transformer",
-      status: "科研 · 进行中",
-      kind: "progress",
-      desc: "基于 Transformer 的因果推断与主动实验设计研究，探索模型能否从离线数据中学习潜在的因果规律，并自主做出实验决策。我用 PyTorch 完成数据生成、模型训练和评估，也分析过闭环决策中的分布偏移问题。",
-      note: "体会：代码跑通、指标变好，和得到可信的研究结论之间还有很大距离。",
-      tags: ["因果推断", "主动实验设计", "PyTorch"],
-      link: "",
+      title: "坦克动荡（Tank Trouble）：基于 FPGA 的双人对战系统",
+      period: "2026 秋",
+      meta: "数字逻辑基础（荣誉课）课程项目 · Verilog, Vivado, Basys3 · 已结项",
+      link: site.projects[1].link,
+      desc: "基于 Basys3 FPGA 设计模块化 25 MHz RTL 游戏系统，输出 640×480@60Hz VGA 画面。实现支持三档尺寸（12×9、8×6、6×4）的 LFSR+DFS 随机连通迷宫与环路生成、32 朝向精灵 ROM 与多倍缩放、定点运动控制、组合逻辑分轴碰撞与子弹反弹，以及 PS/2 与 UART 双人按键控制。",
+      figureCols: 2,
+      pixelated: true,
+      figures: [
+        {
+          src: "/images/tank-battle-maze.png",
+          alt: "640x480 VGA 12x9 随机迷宫双人坦克对战与子弹反弹画面",
+          caption: "12×9 随机连通迷宫模式（32 朝向旋转贴图与多子弹反弹）。",
+        },
+        {
+          src: "/images/tank-battle-win.png",
+          alt: "640x480 VGA 先得 5 分获胜终局结算与 SW15 RESET 提示画面",
+          caption: "先得 5 分获胜的硬件点阵字模终局结算画面（P1 WINS · SW15 RESET）。",
+        },
+      ],
     },
     {
-      title: "AEC GPGPU",
-      status: "Agentic4Systems 竞赛 · 三等奖",
-      kind: "award",
-      desc: "2026 Agentic4Systems 暑期学校 GPGPU 设计竞赛（赛道 B）作品：基于自定义的 AEC 128-bit 定长指令集，四天内完成一个 GPGPU 的设计，三人组队获三等奖。我参与了完整流程：CModel 参考模型、RTL 实现、RTL 与 CModel 的对齐验证，以及基于 ASAP7 的综合与 PPA 优化。",
-      note: "体会：指令语义、参考模型、RTL 和 PPA 是环环相扣的，任何一处改动都要整条链一起对齐。",
-      tags: ["GPGPU", "CModel", "RTL", "综合", "PPA"],
-      link: "https://github.com/ephonic/Agentic4SystemSummerSchoolContest",
-    },
-    {
-      title: "坦克动荡 Tank Trouble",
-      status: "硬件 · 课程项目",
-      kind: "progress",
-      desc: "数字逻辑基础（荣誉课）课程项目，基于 Basys3 FPGA 用 Verilog 实现坦克游戏。我设计了模块化 RTL 系统，集成 PS/2 键盘输入、640×480 VGA 显示、支持 32 个坦克朝向的精灵 ROM、定点运算运动控制，以及可配置的迷宫渲染。",
-      tags: ["Verilog", "FPGA", "Vivado", "VGA", "PS/2"],
-      link: site.projects[3].link,
-    },
-    {
-      title: "树莓派智能小车",
-      status: "具身智能 · 课程项目",
-      kind: "open",
-      desc: "具身智能引论课程项目，实现视觉跟踪与语音控制双模式的智能小车。我搭建了 PC 端感知与控制流程，结合 YOLOv5 目标检测、OpenCV 跟踪、PID 转向和语音指令，通过 HTTP 与树莓派通信，并尝试降低检测频率、在检测间隔进行逐帧跟踪以改善实时性。",
-      note: "体会：AI 要在真实世界中可靠地执行动作，感知、延迟和反馈控制必须协同工作。",
-      tags: ["Python", "YOLOv5", "OpenCV", "树莓派", "PID"],
-      link: "https://github.com/sjy0630/SmallCar_pro",
+      title: "树莓派智能小车：视觉跟踪与语音控制",
+      period: "2025 秋",
+      meta: "具身智能引论课程项目 · Python, YOLOv5, OpenCV, FunASR",
+      link: site.projects[2].link,
+      desc: "合作搭建树莓派小车的 PC 端感知与闭环控制流程，通过 HTTP 与车端通信；集成 YOLOv5 目标检测、检测间隔的 OpenCV 逐帧跟踪（降低感知延迟）、PID 转向控制，以及基于 Silero VAD 与 SenseVoice/FunASR 的语音指令与模式切换。",
     },
   ],
 
+  // 右侧正文 — 荣誉奖项
   honors: [
     { year: "2026", title: "国家奖学金", detail: "" },
-    { year: "2025–2026", title: "优秀学生", detail: "" },
+    { year: "2025–2026", title: "复旦大学优秀学生", detail: "" },
     { year: "2026", title: "Agentic4Systems 暑期学校 GPGPU 设计竞赛三等奖", detail: "赛道 B：GPGPU RTL 设计" },
     { year: "2026", title: "美国大学生数学建模竞赛 S 奖", detail: "" },
     { year: "2025", title: "全国大学生数学竞赛三等奖", detail: "上海赛区 · 非数学专业 A 类" },
   ],
-
-  life: {
-    text: "",
-    items: [
-      { icon: "magic", label: "魔术" },
-      { icon: "guitar", label: "吉他" },
-      { icon: "astronomy", label: "天文" },
-      { icon: "swimming", label: "游泳" },
-      { icon: "ball", label: "球类" },
-      { icon: "travel", label: "短途旅行" },
-    ],
-  },
-
-  socials: site.socials,
 };

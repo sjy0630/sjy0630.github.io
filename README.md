@@ -69,9 +69,10 @@ app/layout.js            ← 全局外壳（字体、SEO / 分享信息）
 app/globals.css          ← 主题配色
 app/icon.svg             ← 网站图标
 app/opengraph-image.png  ← 分享预览图
-components/HomePage.jsx  ← 把各区块拼成一页（中英文共用）
-components/              ← 各个区块：Nav / Hero / About / Now / Projects /
-                           Honors / Life / Writing / Contact / Footer
+components/HomePage.jsx  ← 双栏学术主页整体拼装（中英文共用）
+components/              ← Sidebar（左栏个人信息）/ Nav / About / Experience /
+                           Publications / EntriesSection / FigureGallery /
+                           Honors / Writing / Footer
 lib/posts.js             ← 读取文章
 lib/cv.js                ← 检测 public/cv.pdf
 ```

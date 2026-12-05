@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ----------------------------------------------------------------
-   Theme — change these variables to recolor the whole site.
+   Theme — warm archival paper & scholarly ink (light & dark).
 ---------------------------------------------------------------- */
 :root {
   --bg: #fafaf7;
@@ -10,10 +10,11 @@
   --muted: #6b6b66;
   --accent: #2f5d8a;
   --line: #e7e6e0;
-  --dot: #d9d8d1;
-  --ok: #2f8a5b;     /* open source */
-  --warn: #b7791f;   /* in progress */
-  --award: #7c4dbd;  /* award */
+  --syn-kw: #7c3f8f;
+  --syn-str: #2a704c;
+  --syn-num: #9c5716;
+  --syn-fn: #245785;
+  --syn-type: #8a4b2a;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -24,10 +25,11 @@
     --muted: #9a9892;
     --accent: #8db4dc;
     --line: #2a2b2d;
-    --dot: #2c2d30;
-    --ok: #6cc596;
-    --warn: #e0b061;
-    --award: #b896ec;
+    --syn-kw: #c79bf2;
+    --syn-str: #82cfa5;
+    --syn-num: #e5b26b;
+    --syn-fn: #8db9e2;
+    --syn-type: #e09f7d;
   }
 }
 
@@ -38,9 +40,6 @@
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --color-line: var(--line);
-  --color-ok: var(--ok);
-  --color-warn: var(--warn);
-  --color-award: var(--award);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-serif: var(--font-newsreader), var(--font-noto-serif-sc), "Songti SC", serif;
@@ -58,7 +57,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-::selection { background: color-mix(in srgb, var(--accent) 25%, transparent); }
+::selection { background: color-mix(in srgb, var(--accent) 24%, transparent); }
 
 a.link {
   color: var(--accent);
@@ -67,41 +66,26 @@ a.link {
   text-underline-offset: 3px;
   transition: text-decoration-color 0.15s;
 }
-a.link:hover { text-decoration-color: var(--accent); }
-
-/* Faint dot grid behind the hero */
-.dot-grid {
-  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
-  background-size: 22px 22px;
-  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 70% 40%, #000 20%, transparent 75%);
-          mask-image: radial-gradient(ellipse 70% 60% at 70% 40%, #000 20%, transparent 75%);
+a.link:hover {
+  text-decoration-color: var(--accent);
 }
 
-/* One gentle entrance for the hero, nothing else moves */
-.rise { animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
-@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-
-.pulse { animation: pulse 2.4s ease-out infinite; }
-@keyframes pulse {
-  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 45%, transparent); }
-  70%, 100% { box-shadow: 0 0 0 6px transparent; }
+.rise { animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rise, .pulse { animation: none; }
+  .rise { animation: none; }
   html { scroll-behavior: auto; }
 }
 
-/* ---------- Chinese typography ----------
-   CJK text needs more line height and a touch of tracking to breathe;
-   headings use Noto Serif SC (loaded in layout.js) at a heavier weight. */
-[lang="zh-CN"] p { line-height: 1.9; letter-spacing: 0.02em; }
-[lang="zh-CN"] h1.font-serif { font-weight: 500; }
-[lang="zh-CN"] #top h1.font-serif { letter-spacing: 0.06em; }
-[lang="zh-CN"] h1.font-serif > span { letter-spacing: normal; }
-[lang="zh-CN"] section > div > h2.font-serif { font-weight: 600; letter-spacing: 0.12em; font-size: 1.375rem; }
-[lang="zh-CN"] h3 { letter-spacing: 0.02em; }
-[lang="zh-CN"] h3.font-serif { font-weight: 500; }
+/* ---------- Chinese typography ---------- */
+[lang="zh-CN"] main p { line-height: 1.9; letter-spacing: 0.018em; }
+[lang="zh-CN"] h1.font-serif { font-weight: 500; letter-spacing: 0.05em; }
+[lang="zh-CN"] h2.font-serif { font-weight: 600; letter-spacing: 0.08em; font-size: 1.3rem; }
+[lang="zh-CN"] h3.font-serif { font-weight: 500; letter-spacing: 0.02em; }
 
 /* ---------- Markdown post body ---------- */
 .md-body h2 { font-size: 1.4rem; font-weight: 600; margin-top: 1.6rem; }
@@ -121,3 +105,14 @@ a.link:hover { text-decoration-color: var(--accent); }
 .md-body hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
 .md-body h2, .md-body h3 { font-family: var(--font-serif); font-weight: 500; }
 .md-body blockquote { border-left: 2px solid var(--line); padding-left: 1rem; color: var(--muted); margin: 1rem 0; }
+.md-body .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.35rem 0; }
+
+/* ---------- Code syntax highlighting (rehype-highlight) ---------- */
+.md-body pre code.hljs { display: block; color: var(--fg); }
+.hljs-comment, .hljs-quote { color: var(--muted); font-style: italic; }
+.hljs-keyword, .hljs-selector-tag, .hljs-Meta, .hljs-meta { color: var(--syn-kw); }
+.hljs-string, .hljs-doctag, .hljs-regexp, .hljs-addition { color: var(--syn-str); }
+.hljs-number, .hljs-literal, .hljs-variable.constant_, .hljs-symbol { color: var(--syn-num); }
+.hljs-title, .hljs-title.function_, .hljs-section, .hljs-built_in { color: var(--syn-fn); }
+.hljs-type, .hljs-title.class_, .hljs-attr, .hljs-attribute { color: var(--syn-type); }
+.hljs-deletion { color: #c53030; }

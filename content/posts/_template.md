@@ -8,10 +8,18 @@ draft: true
 # lang: zh   # 可选：zh 或 en。不写的话，含中文就当作中文文章。
 ---
 
-正文用 Markdown 写。支持 **加粗**、`行内代码`、列表、表格、引用和代码块：
+正文用 Markdown 写。支持 **加粗**、`行内代码`、列表、表格、引用、LaTeX 公式（如 $I = G \cdot V$）和语法高亮代码块（支持 `python`、`c`、`cpp` / `cuda`、`verilog` 等）：
 
-```python
-print("hello")
+$$
+\text{Arithmetic Intensity} = \frac{\text{FLOPs}}{\text{Bytes Accessed}}
+$$
+
+```verilog
+module counter (input wire clk, input wire rst_n, output reg [7:0] q);
+  always @(posedge clk or negedge rst_n)
+    if (!rst_n) q <= 8'd0;
+    else        q <= q + 8'd1;
+endmodule
 ```
 
 图片放在 `public/images/` 里，然后这样引用：
