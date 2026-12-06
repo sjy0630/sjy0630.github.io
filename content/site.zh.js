@@ -87,7 +87,9 @@ export const siteZh = {
       desc: "开发面向二维 h-BN / CMOS 1T1M 忆阻器的统一电热耦合与随机紧凑建模框架及仿真器，刻画导电细丝演化、电荷输运、焦耳热效应与循环间/器件间变异性，在单器件、多栅压 1T1M 以及未见交叉阵列单元上完成跨电路验证。",
       figures: [
         {
-          src: "/images/vulcan-2d.jpg",
+          src: "/images/vulcan-2d.svg",
+          width: 1600,
+          height: 900,
           alt: "VULCAN-2D 面向二维 h-BN / CMOS 1T1M 忆阻器的 12 参数电热与随机紧凑模型跨电路及阵列零样本验证结果",
           caption:
             "VULCAN-2D 跨电路多栅压 I–V 统一拟合、交叉阵列零样本迁移与循环间变异性（C2C）包络验证。",
@@ -123,11 +125,15 @@ export const siteZh = {
       figures: [
         {
           src: "/images/tank-battle-maze.png",
+          width: 1280,
+          height: 960,
           alt: "640x480 VGA 12x9 随机迷宫双人坦克对战与子弹反弹画面",
           caption: "12×9 随机连通迷宫模式（32 朝向旋转贴图与多子弹反弹）。",
         },
         {
           src: "/images/tank-battle-win.png",
+          width: 1280,
+          height: 960,
           alt: "640x480 VGA 先得 5 分获胜终局结算与 SW15 RESET 提示画面",
           caption: "先得 5 分获胜的硬件点阵字模终局结算画面（P1 WINS · SW15 RESET）。",
         },
@@ -142,6 +148,7 @@ export const siteZh = {
     },
     {
       title: "fdu-cli：复旦校园服务命令行工具",
+      period: "2026",
       meta: "开源项目 · Node.js, MCP",
       link: site.projects[3].link,
       desc: "开发复旦校园服务的只读命令行工具和 MCP 服务，让 AI 助手能够查询课表、作业截止时间、考试安排、课程回放、空闲教室和图书馆借阅记录，并获取结构化结果。",

@@ -90,7 +90,9 @@ export const site = {
       desc: "Developed a unified electro-thermal and stochastic compact modeling framework and simulator for 2D h-BN / CMOS 1T1M memristors. The model captures conductive-filament dynamics, charge transport, Joule heating, and cycle-to-cycle / device-to-device variability across standalone 1M cells, multi-gate 1T1M structures, and unseen crossbar arrays.",
       figures: [
         {
-          src: "/images/vulcan-2d.jpg",
+          src: "/images/vulcan-2d.svg",
+          width: 1600,
+          height: 900,
           alt: "VULCAN-2D unified 12-parameter electro-thermal and stochastic compact model validation across 1M, multi-gate 1T1M, and 15 unseen crossbar array cells",
           caption:
             "Cross-circuit multi-gate I–V unification, zero-shot crossbar array transfer, and cycle-to-cycle (C2C) variability validation in VULCAN-2D.",
@@ -126,11 +128,15 @@ export const site = {
       figures: [
         {
           src: "/images/tank-battle-maze.png",
+          width: 1280,
+          height: 960,
           alt: "640x480 VGA output of 12x9 DFS random maze with two rotated tanks and ricocheting bullets",
           caption: "12×9 LFSR-DFS random maze with rotated 32-angle sprites and active ricochet bullets.",
         },
         {
           src: "/images/tank-battle-win.png",
+          width: 1280,
+          height: 960,
           alt: "640x480 VGA match-over scoreboard screen showing P1 WINS 5 - 4 and SW15 RESET",
           caption: "First-to-5 match-over overlay rendered by the hardware bitmap HUD controller.",
         },
@@ -145,6 +151,7 @@ export const site = {
     },
     {
       title: "fdu-cli: Command-Line Tools for Fudan Campus Services",
+      period: "2026",
       meta: "Open-source project · Node.js, MCP",
       link: "https://github.com/sjy0630/fdu-cli",
       desc: "Built a read-only CLI and MCP server that give AI assistants structured access to Fudan University services, including class schedules, assignment deadlines, exams, course recordings, available classrooms, and library loans.",

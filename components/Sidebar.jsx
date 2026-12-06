@@ -38,32 +38,34 @@ function DocIcon() {
 export default function Sidebar({ site, cv }) {
   const s = site.socials || {};
   return (
-    <aside className="rise mb-12 border-b border-line pb-9 md:sticky md:top-24 md:mb-0 md:self-start md:border-b-0 md:pb-0">
-      <Image
-        src="/images/portrait.webp"
-        alt={site.lang === "zh-CN" ? `${site.name}在维多利亚港` : `${site.name} at Victoria Harbour`}
-        width={540}
-        height={720}
-        loading="eager"
-        className="mb-5 h-auto w-40 rounded-lg border border-line sm:w-44"
-      />
-      <div>
-        <h1 className="font-serif text-[32px] leading-tight tracking-tight text-foreground sm:text-[34px]">
-          {site.name}
-        </h1>
-        {site.nameAlt ? (
-          <p lang={site.nameAltLang} className="mt-1.5 font-sans text-base font-light text-muted">
-            {site.nameAlt}
-          </p>
-        ) : null}
+    <aside className="rise mb-10 border-b border-line pb-8 md:sticky md:top-24 md:mb-0 md:self-start md:border-b-0 md:pb-0">
+      <div className="flex items-center gap-4 sm:gap-5 md:block">
+        <Image
+          src="/images/portrait.webp"
+          alt={site.lang === "zh-CN" ? `${site.name}在维多利亚港` : `${site.name} at Victoria Harbour`}
+          width={540}
+          height={720}
+          loading="eager"
+          className="h-auto w-24 shrink-0 rounded-lg border border-line sm:w-28 md:mb-5 md:w-44"
+        />
+        <div className="min-w-0">
+          <h1 className="font-serif text-[28px] leading-tight tracking-tight text-foreground sm:text-[32px] md:text-[34px]">
+            {site.name}
+          </h1>
+          {site.nameAlt ? (
+            <p lang={site.nameAltLang} className="mt-1 font-sans text-sm font-light text-muted sm:mt-1.5 sm:text-base">
+              {site.nameAlt}
+            </p>
+          ) : null}
+
+          <div className="mt-2.5 space-y-0.5 text-[13.5px] leading-relaxed md:mt-5 md:space-y-1 md:text-[14px]">
+            <p className="text-foreground/90">{site.role}</p>
+            <p className="text-muted">{site.affiliation}</p>
+          </div>
+        </div>
       </div>
 
-      <div className="mt-5 space-y-1 text-[14px] leading-relaxed">
-        <p className="text-foreground/90">{site.role}</p>
-        <p className="text-muted">{site.affiliation}</p>
-      </div>
-
-      <ul className="mt-6 space-y-3 border-t border-line pt-6 text-[13.5px] leading-snug text-foreground/85">
+      <ul className="mt-5 space-y-2.5 border-t border-line pt-5 text-[13.5px] leading-snug text-foreground/85 md:mt-6 md:space-y-3 md:pt-6">
         {site.location ? (
           <li className="flex items-start gap-2.5 text-muted">
             <LocationIcon />
