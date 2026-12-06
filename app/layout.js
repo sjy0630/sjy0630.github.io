@@ -23,6 +23,9 @@ export const metadata = {
   title: site.title,
   description: site.description,
   alternates: { canonical: "/", languages: { "zh-CN": "/zh/" } },
+  verification: {
+    google: "8qLClEujvqth84OgkL_piq49aJ5PFPKroWNRt9ozcDE",
+  },
   openGraph: {
     type: "website",
     siteName: site.name,
