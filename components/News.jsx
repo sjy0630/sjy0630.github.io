@@ -6,7 +6,7 @@ export default function News({ site }) {
     <Section id="news" title={site.ui.sections.news}>
       <ul className="space-y-2.5 text-[14.5px] leading-relaxed">
         {site.news.map((item, i) => (
-          <li key={`${item.date}-${i}`} className="grid grid-cols-[5.25rem_1fr] gap-4">
+          <li key={`${item.date}-${i}`} className="grid grid-cols-[5.75rem_1fr] gap-4">
             <span className="font-mono text-xs leading-6 whitespace-nowrap text-muted">
               {item.date}
             </span>

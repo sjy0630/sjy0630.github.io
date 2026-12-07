@@ -34,7 +34,7 @@ export default function Nav({ site, hasPosts }) {
                 }
               >
                 <a href={`#${l.id}`} className="whitespace-nowrap transition-colors hover:text-foreground">
-                  {site.ui.sections[l.key]}
+                  {site.ui.nav?.[l.key] || site.ui.sections[l.key]}
                 </a>
               </li>
             ))}
