@@ -13,6 +13,7 @@ export const site = {
   ui: {
     sections: {
       about: "About",
+      news: "News",
       experience: "Education & Experience",
       research: "Research",
       projects: "Selected Projects",
@@ -59,6 +60,28 @@ export const site = {
     "Digital IC Design",
     "AI Accelerators & HW/SW Co-design",
     "Emerging Non-Volatile Memory / Memristors",
+  ],
+
+  // Right column — Recent News (keep 3–5 concise highlights)
+  news: [
+    {
+      date: "Nov. 2026",
+      text: "Awarded the National Scholarship and Outstanding Student at Fudan University.",
+    },
+    {
+      date: "Nov. 2026",
+      text: "Completed the FPGA-based Tank Trouble system (Digital Logic Design Honors) and open-sourced the RTL.",
+      link: "https://github.com/sjy0630/tank-battle",
+      linkLabel: "GitHub",
+    },
+    {
+      date: "Summer 2026",
+      text: "Attended the Summer School at The Hong Kong Polytechnic University (PolyU).",
+    },
+    {
+      date: "Jul. 2026",
+      text: "Won Third Prize (Track B: GPGPU RTL Design) at the 2026 Agentic4Systems Summer School Contest.",
+    },
   ],
 
   // Right column — Education & Experience

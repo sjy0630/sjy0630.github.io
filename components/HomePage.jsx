@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import Honors from "@/components/Honors";
 import HtmlLang from "@/components/HtmlLang";
 import Nav from "@/components/Nav";
+import News from "@/components/News";
 import Publications from "@/components/Publications";
 import Sidebar from "@/components/Sidebar";
 import Writing from "@/components/Writing";
@@ -65,6 +66,7 @@ export default function HomePage({ site }) {
 
           <main className="rise min-w-0 space-y-14 sm:space-y-16" style={{ animationDelay: "60ms" }}>
             <About site={site} />
+            <News site={site} />
             <Experience site={site} />
             <EntriesSection
               id="research"

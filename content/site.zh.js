@@ -14,6 +14,7 @@ export const siteZh = {
   ui: {
     sections: {
       about: "个人简介",
+      news: "近期动态",
       experience: "教育与经历",
       research: "科研经历",
       projects: "代表项目",
@@ -56,6 +57,28 @@ export const siteZh = {
     "数字芯片设计",
     "AI 加速器与软硬件协同",
     "新型非易失存储器 / 忆阻器建模",
+  ],
+
+  // 右侧正文 — 近期动态（保持 3～5 行精简时间线）
+  news: [
+    {
+      date: "2026.11",
+      text: "获 2026 年国家奖学金及复旦大学 2025–2026 学年优秀学生称号。",
+    },
+    {
+      date: "2026.11",
+      text: "完成数字逻辑基础（荣誉课）FPGA 坦克动荡项目并开源全部 Verilog 代码。",
+      link: "https://github.com/sjy0630/tank-battle",
+      linkLabel: "GitHub",
+    },
+    {
+      date: "2026 暑期",
+      text: "参加香港理工大学（PolyU）暑期学校。",
+    },
+    {
+      date: "2026.07",
+      text: "获 2026 Agentic4Systems 暑期学校 GPGPU 设计竞赛（赛道 B）三等奖。",
+    },
   ],
 
   // 右侧正文 — 教育与经历（后续实习等经历可直接在此追加）
