@@ -13,11 +13,19 @@ import { getAllPosts } from "@/lib/posts";
 
 function buildPersonJsonLd(site) {
   const isZh = site.lang === "zh-CN";
+  const alternateNames = [
+    site.nameAlt,
+    "Jiangyu Su",
+    "Su Jiangyu",
+    "sujiangyu",
+    "jiangyusu",
+  ].filter((v, i, arr) => v && v !== site.name && arr.indexOf(v) === i);
+
   return {
     "@context": "https://schema.org",
     "@type": "Person",
     name: site.name,
-    alternateName: site.nameAlt || undefined,
+    alternateName: alternateNames.length ? alternateNames : undefined,
     url: isZh ? "https://sjy0630.github.io/zh/" : "https://sjy0630.github.io/",
     image: "https://sjy0630.github.io/images/portrait.webp",
     jobTitle: site.role,

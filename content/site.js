@@ -35,7 +35,7 @@ export const site = {
 
   title: "Jiangyu Su",
   description:
-    "Jiangyu Su (苏姜禹), undergraduate in Microelectronics at Fudan University. Research interests: computer architecture, digital IC design, and AI accelerators.",
+    "Jiangyu Su (Su Jiangyu / 苏姜禹), undergraduate in Microelectronics at Fudan University. Research interests: computer architecture, digital IC design, and AI accelerators.",
 
   // Left sidebar profile (concise & restrained)
   role: "Undergraduate in Microelectronics",

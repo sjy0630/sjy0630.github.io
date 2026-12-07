@@ -36,7 +36,7 @@ export const siteZh = {
 
   title: "苏姜禹 · Jiangyu Su",
   description:
-    "苏姜禹，复旦大学微电子专业本科生。研究兴趣：计算机体系结构、数字芯片设计与 AI 加速器。",
+    "苏姜禹（Jiangyu Su / Su Jiangyu），复旦大学微电子专业本科生。研究兴趣：计算机体系结构、数字芯片设计与 AI 加速器。",
 
   // 左侧个人信息栏（简洁克制）
   role: "微电子专业本科生",
