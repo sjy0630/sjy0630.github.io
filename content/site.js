@@ -57,6 +57,8 @@ export const site = {
     email: "25803040192@m.fudan.edu.cn",
     github: "https://github.com/sjy0630",
     githubLabel: "github.com/sjy0630",
+    orcid: "https://orcid.org/0009-0006-6777-0896",
+    openreview: "https://openreview.net/profile?id=~Jiangyu_Su1",
   },
 
   // Right column — About & Research Interests

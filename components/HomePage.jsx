@@ -39,7 +39,7 @@ function buildPersonJsonLd(site) {
       name: "Fudan University",
     },
     email: site.socials?.email ? `mailto:${site.socials.email}` : undefined,
-    sameAs: site.socials?.github ? [site.socials.github] : undefined,
+    sameAs: [site.socials?.github, site.socials?.orcid, site.socials?.openreview].filter(Boolean),
     knowsAbout: site.interests || undefined,
   };
 }
