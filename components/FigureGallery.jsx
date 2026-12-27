@@ -1,86 +1,48 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useRef, useState } from "react";
 
-export default function FigureGallery({ figures, cols = 1, pixelated = false, zoomHint = "Click figure to enlarge" }) {
+export default function FigureGallery({ figures, cols = 1, pixelated, zoomHint, closeLabel }) {
+  const dialog = useRef(null);
   const [active, setActive] = useState(null);
-
-  useEffect(() => {
-    if (!active) return undefined;
-    function onKeyDown(e) {
-      if (e.key === "Escape") setActive(null);
-    }
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [active]);
-
-  if (!figures?.length) return null;
+  const imageStyle = pixelated ? { imageRendering: "pixelated" } : undefined;
 
   return (
     <>
-      <div className={`mt-4 grid gap-3.5 ${cols === 2 ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-1"}`}>
+      <div className={`figures ${cols === 2 ? "paired" : ""}`}>
         {figures.map((fig) => (
           <figure key={fig.src}>
-            <button
-              type="button"
-              onClick={() => setActive(fig)}
-              title={zoomHint}
-              className="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-line bg-surface p-2 text-left transition-colors hover:border-accent/45"
-            >
+            <button type="button" title={zoomHint} aria-haspopup="dialog"
+              onClick={() => {
+                setActive(fig);
+                dialog.current.showModal();
+              }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={fig.src}
-                alt={fig.alt || ""}
-                width={fig.width}
-                height={fig.height}
-                loading="lazy"
-                className={`h-auto w-full rounded-[3px] ${pixelated ? "[image-rendering:pixelated]" : ""}`}
-              />
+              <img src={fig.src} alt={fig.alt} width={fig.width} height={fig.height}
+                loading="lazy" style={imageStyle} />
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20">
+                <path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"
+                  stroke="currentColor" fill="none" strokeWidth="1.6" />
+              </svg>
             </button>
-            {fig.caption ? (
-              <figcaption className="mt-2 text-xs leading-relaxed text-muted">
-                {fig.caption}
-              </figcaption>
-            ) : null}
+            {fig.caption && <figcaption>{fig.caption}</figcaption>}
           </figure>
         ))}
       </div>
-
-      {active ? (
-        <div
-          role="dialog"
-          aria-modal="true"
-          onClick={() => setActive(null)}
-          className="fixed inset-0 z-50 flex cursor-zoom-out items-center justify-center bg-black/75 p-4 backdrop-blur-[2px] sm:p-8"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative max-h-[92vh] max-w-5xl cursor-default overflow-auto rounded-lg border border-line bg-surface p-3 shadow-2xl"
-          >
-            <button
-              type="button"
-              onClick={() => setActive(null)}
-              aria-label="Close"
-              className="absolute top-4 right-4 flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-line bg-surface/90 text-sm text-muted shadow-sm transition-colors hover:text-foreground"
-            >
-              ✕
-            </button>
+      <dialog className="lightbox" ref={dialog} aria-label={active?.alt || zoomHint}
+        onClick={(event) => {
+          if (event.target === dialog.current) dialog.current.close();
+        }}
+        onClose={() => setActive(null)}>
+        <div>
+          <button type="button" aria-label={closeLabel} onClick={() => dialog.current.close()}>×</button>
+          {active && <>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={active.src}
-              alt={active.alt || ""}
-              width={active.width}
-              height={active.height}
-              className={`max-h-[82vh] w-[min(88vw,56rem)] rounded bg-white object-contain p-1 ${
-                pixelated ? "[image-rendering:pixelated]" : ""
-              }`}
-            />
-            {active.caption ? (
-              <p className="mt-2.5 max-w-3xl text-xs leading-relaxed text-muted">{active.caption}</p>
-            ) : null}
-          </div>
+            <img src={active.src} alt={active.alt} width={active.width} height={active.height} style={imageStyle} />
+            {active.caption && <p>{active.caption}</p>}
+          </>}
         </div>
-      ) : null}
+      </dialog>
     </>
   );
 }

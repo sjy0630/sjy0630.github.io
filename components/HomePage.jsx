@@ -6,6 +6,7 @@ import Honors from "@/components/Honors";
 import HtmlLang from "@/components/HtmlLang";
 import Nav from "@/components/Nav";
 import News from "@/components/News";
+import ReadingMotion from "@/components/ReadingMotion";
 import Publications from "@/components/Publications";
 import Sidebar from "@/components/Sidebar";
 import Writing from "@/components/Writing";
@@ -50,7 +51,7 @@ export default function HomePage({ site }) {
   const jsonLd = buildPersonJsonLd(site);
 
   return (
-    <div id="top" lang={site.lang}>
+    <div id="top" lang={site.lang} className="homepage">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -58,16 +59,16 @@ export default function HomePage({ site }) {
         }}
       />
       <HtmlLang lang={site.lang} />
-      <Nav site={site} hasPosts={hasPosts} />
+      <Nav name={site.name} ui={site.ui} hasPosts={hasPosts} hasPublications={Boolean(site.publications?.length)} />
+      <ReadingMotion />
 
-      <div className="mx-auto max-w-5xl px-6 sm:px-10">
-        <div className="py-10 sm:py-16 md:grid md:grid-cols-[220px_1fr] md:gap-14 lg:grid-cols-[235px_1fr] lg:gap-20">
+      <div className="page-shell">
+        <div className="profile-layout">
           <Sidebar site={site} cv={cv} />
 
-          <main className="rise min-w-0 space-y-14 sm:space-y-16" style={{ animationDelay: "60ms" }}>
+          <main className="reading-column">
             <About site={site} />
             <News site={site} />
-            <Experience site={site} />
             <EntriesSection
               id="research"
               title={site.ui.sections.research}
@@ -80,6 +81,7 @@ export default function HomePage({ site }) {
               items={site.projects}
               site={site}
             />
+            <Experience site={site} />
             <Publications site={site} />
             <Honors site={site} />
             <Writing site={site} />

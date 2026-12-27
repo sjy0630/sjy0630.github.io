@@ -1,0 +1,470 @@
+/* A single grid column, translated as one surface without reflow. */
+.fold-photo,
+.fold-links {
+  display: none;
+}
+@media screen and (min-width: 570px) {
+  .homepage {
+    --rail: clamp(202px, 21vw, 232px);
+    --gap: clamp(42px, 6vw, 72px);
+    --inset: calc(var(--rail) + var(--gap));
+    --body-size: 15.5px;
+  }
+  .homepage .profile-layout {
+    display: grid;
+    grid-template-columns: var(--rail) minmax(0, 1fr);
+    gap: 0 var(--gap);
+    padding-block: clamp(44px, 4.8vw, 70px) 80px;
+  }
+  .homepage .profile {
+    grid-column: 1;
+    position: static;
+    align-self: start;
+    min-width: 0;
+    z-index: 1;
+  }
+  .homepage .portrait {
+    width: 96%;
+    aspect-ratio: 0.93;
+    border-radius: 12px;
+  }
+  .homepage .profile h1 {
+    font-size: 28px;
+    margin: 21px 0 8px;
+  }
+  .homepage[lang="zh-CN"] .profile h1 {
+    font-size: 26px;
+  }
+  .homepage .profile .location {
+    margin-top: 7px;
+  }
+  .homepage .profile-links {
+    padding-top: 9px;
+    margin-top: 16px;
+  }
+  .homepage .profile-links a {
+    min-height: 31px;
+  }
+  .homepage .profile-links .profile-cv {
+    margin-top: 8px;
+    padding: 8px 11px;
+    border-radius: 6px;
+  }
+  .homepage .reading-column {
+    display: block;
+    grid-column: 2;
+    min-width: 0;
+  }
+  .homepage .reading-column > section {
+    width: 100%;
+    min-width: 0;
+    margin-inline: 0;
+  }
+  .homepage .chapter,
+  .homepage #news,
+  .homepage #news + .chapter {
+    margin-top: 52px;
+  }
+  .homepage .updates li,
+  .homepage .entry-desc {
+    font-size: var(--body-size);
+    line-height: 1.68;
+  }
+  .homepage .entry-heading h3 {
+    font-size: 21px;
+  }
+  .homepage[lang="zh-CN"] .entry-heading h3 {
+    font-size: 20px;
+  }
+  .homepage .chapter-title {
+    font-size: 32px;
+    margin-bottom: 23px;
+  }
+  .homepage[lang="zh-CN"] .chapter-title {
+    font-size: 27px;
+  }
+  .homepage .figures {
+    width: 100%;
+    margin: 22px 0 6px;
+  }
+  .homepage .figures button {
+    border-radius: 8px;
+  }
+  .homepage footer {
+    margin-inline: var(--inset) 0;
+  }
+  .homepage .figures figcaption {
+    margin-top: 12px;
+    line-height: 1.65;
+  }
+  .homepage .entries > li + li {
+    margin-top: 32px;
+    padding-top: 30px;
+  }
+}
+@media screen and (min-width: 570px) and (max-height: 765px) {
+  .homepage .profile-layout {
+    padding-top: 40px;
+  }
+  .homepage .portrait {
+    width: 87%;
+    aspect-ratio: 0.96;
+  }
+  .homepage .profile h1 {
+    margin-top: 17px;
+  }
+}
+@media screen and (min-width: 570px) and (max-width: 849px) {
+  .homepage {
+    --rail: clamp(150px, 25vw, 198px);
+    --gap: clamp(24px, 4.6vw, 42px);
+    --body-size: 14.5px;
+  }
+  .homepage .page-shell {
+    max-width: 100%;
+    padding-inline: 4vw;
+  }
+  .homepage .profile-layout {
+    padding-top: 38px;
+  }
+  .homepage .profile-identity {
+    display: block;
+  }
+  .homepage .portrait {
+    width: 100%;
+    aspect-ratio: 0.91;
+  }
+  .homepage .profile h1 {
+    margin: 17px 0 8px;
+    font-size: clamp(22px, 3.5vw, 26px);
+  }
+  .homepage .profile h1 span {
+    font-size: 14px;
+    margin-left: 7px;
+  }
+  .homepage[lang="zh-CN"] .profile h1 {
+    font-size: 21px;
+  }
+  .homepage[lang="zh-CN"] .profile h1 span {
+    font-size: 15px;
+  }
+  .homepage .profile-identity p {
+    font-size: 13px;
+  }
+  .homepage .profile-links {
+    display: grid;
+    border-top: 1px solid var(--line);
+  }
+  .homepage .profile-links a {
+    font-size: 13px;
+    gap: 7px;
+  }
+  .homepage .profile-links a.email {
+    font-size: 0;
+  }
+  .homepage .profile-links .email::after {
+    content: "Email";
+    font-size: 13px;
+  }
+  .homepage[lang="zh-CN"] .profile-links .email::after {
+    content: "邮箱";
+  }
+  .homepage .profile-links a:not(.email) svg {
+    display: block;
+  }
+  .homepage .profile-links .profile-cv {
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .homepage .cv-format,
+  .homepage .profile-arrow {
+    display: none;
+  }
+  .homepage .introduction {
+    margin: 0;
+  }
+  .homepage .introduction h2 {
+    font-size: clamp(34px, 6.65vw, 49px);
+    margin-bottom: 20px;
+  }
+  .homepage[lang="zh-CN"] .introduction h2 {
+    font-size: clamp(26px, 4.6vw, 36px);
+  }
+  .homepage .introduction .intro-focus {
+    font-size: clamp(15.5px, 2.38vw, 17px);
+  }
+  .homepage .introduction p {
+    font-size: 14.75px;
+    line-height: 1.57;
+  }
+  .homepage .introduction .personal {
+    font-size: 14px;
+  }
+  .homepage .chapter,
+  .homepage #news,
+  .homepage #news + .chapter {
+    margin-top: 39px;
+  }
+  .homepage .chapter-title {
+    font-size: 27px;
+    margin-bottom: 19px;
+  }
+  .homepage[lang="zh-CN"] .chapter-title {
+    font-size: 23px;
+  }
+  .homepage .updates li {
+    padding-left: 20px;
+    display: block;
+  }
+  .homepage .updates .date {
+    margin-right: 9px;
+    line-height: 1.5;
+    font-size: 11.5px;
+    display: inline-block;
+  }
+  .homepage .updates p {
+    display: inline;
+  }
+  .homepage .updates li::before {
+    top: 7px;
+  }
+  .homepage .updates li:not(:last-child)::after {
+    top: 10px;
+  }
+  .homepage .entry-heading {
+    flex-direction: column;
+    gap: 3px;
+  }
+  .homepage .entry-heading h3,
+  .homepage #experience h3 {
+    font-size: 19.5px;
+  }
+  .homepage[lang="zh-CN"] .entry-heading h3,
+  .homepage[lang="zh-CN"] #experience h3 {
+    font-size: 17.5px;
+  }
+  .homepage .entries > li + li {
+    margin-top: 26px;
+    padding-top: 24px;
+  }
+  .homepage .figures.paired {
+    grid-template-columns: 1fr;
+  }
+  .homepage #honors li {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .homepage .figures {
+    margin-block: 18px 0;
+  }
+}
+
+/* Keep the navigation on a solid paper base, so the changing text below
+   does not need to be blurred and composited again on every scroll. */
+.homepage > header[data-nav] {
+  background: var(--bg);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.homepage .chapter-title {
+  gap: 18px;
+}
+.homepage .chapter-title::after {
+  background: linear-gradient(90deg, var(--line), color-mix(in srgb, var(--line) 52%, transparent));
+}
+.homepage .entry-meta strong {
+  font-weight: 550;
+  color: var(--fg);
+}
+.homepage .entry-meta {
+  text-wrap: pretty;
+}
+.homepage .entry-heading .date {
+  font-variant-numeric: tabular-nums;
+}
+.homepage .entries .inline-link {
+  margin-top: 9px;
+  background-size: 100% 1px;
+  background-image: linear-gradient(
+    color-mix(in srgb, var(--accent) 23%, transparent),
+    color-mix(in srgb, var(--accent) 23%, transparent)
+  );
+}
+.homepage .entries .inline-link:is(:hover, :focus-visible) {
+  background-image: linear-gradient(currentColor, currentColor);
+}
+.homepage .entries .inline-link + .inline-link {
+  margin-inline-start: 1.25em;
+}
+.homepage .figures figcaption {
+  text-wrap: pretty;
+}
+.homepage .earlier summary {
+  margin-left: 25px;
+  text-underline-offset: 4px;
+}
+.homepage .earlier summary:hover {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.homepage .cv-short {
+  display: none;
+}
+.homepage .intro-focus strong {
+  color: var(--fg);
+  font-weight: 540;
+}
+.homepage[lang="zh-CN"] .intro-focus strong {
+  text-wrap: wrap;
+}
+.homepage .focus-phrase {
+  display: inline-block;
+  white-space: nowrap;
+}
+@media screen and (min-width: 850px) {
+  .homepage .earlier {
+    --news-pad: 25px;
+    --date-col: 98px;
+  }
+  .homepage[lang="zh-CN"] .earlier {
+    --date-col: 86px;
+  }
+  .homepage .earlier summary {
+    margin-left: calc(var(--news-pad) + var(--date-col));
+  }
+}
+@media screen and (min-width: 570px) and (max-width: 849px) {
+  .homepage .earlier summary {
+    margin-left: 20px;
+  }
+}
+@media screen and (max-width: 569px) {
+  .homepage .profile-links {
+    display: flex;
+    justify-content: space-between;
+    column-gap: 8px;
+    row-gap: 0;
+  }
+  .homepage .profile-links .email {
+    flex: 0 0 100%;
+  }
+  .homepage .profile-links a {
+    min-height: 40px;
+  }
+  .homepage .profile-links .cv-full {
+    display: none;
+  }
+  .homepage .profile-links .cv-short {
+    display: inline;
+  }
+  .homepage .profile-links .profile-cv {
+    font-weight: 570;
+  }
+  .homepage .introduction {
+    margin-top: 23px;
+  }
+  .homepage .entry-heading {
+    gap: 5px;
+  }
+  .homepage .chapter-title {
+    gap: 14px;
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .folding .profile {
+    animation: none;
+  }
+  .folding .profile .portrait {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .folding [data-nav] .page-shell > a:first-child {
+    position: relative;
+  }
+  .folding .fold-photo {
+    position: absolute;
+    display: block;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+    transform-origin: top left;
+  }
+  .folding .fold-mask {
+    display: block;
+    position: absolute;
+    inset: 0;
+    contain: paint;
+  }
+  .folding .fold-mask img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 47%;
+  }
+  .folding .fold-photo.docked {
+    pointer-events: auto;
+  }
+  @media (min-width: 570px) {
+    .folding .profile {
+      position: sticky;
+      top: var(--rail-top, 110px);
+    }
+    .folding .profile.fold-hidden {
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .folding .fold-links {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      margin-inline: 6px auto;
+      color: var(--accent);
+      font-size: 13px;
+      visibility: hidden;
+    }
+    .folding .fold-links.fold-visible {
+      visibility: visible;
+    }
+    .folding .fold-links::before {
+      content: "";
+      width: 1px;
+      height: 14px;
+      background: var(--line);
+    }
+    .folding .fold-links a {
+      padding: 10px 0;
+    }
+    .folding .fold-links a:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+  /* Motion below the fold should not compete with the moving column. */
+  .homepage .enter-reading {
+    animation: reading-fade 0.3s ease-out;
+  }
+  @keyframes reading-fade {
+    from {
+      opacity: 0.55;
+    }
+  }
+}
+@media screen and (min-width: 849px) and (max-width: 1039px) {
+  .folding .fold-links {
+    margin-left: 0;
+    gap: 10px;
+  }
+  .folding [data-nav] .page-shell {
+    gap: 12px;
+  }
+  .folding [data-nav] [data-track] {
+    gap: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

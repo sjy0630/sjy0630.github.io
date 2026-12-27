@@ -3,6 +3,8 @@
 //  Empty strings "" or empty arrays [] are automatically hidden.
 // ============================================================
 
+export const riscCpuRepo = "https://github.com/sjy0630/risc-cpu";
+
 export const site = {
   name: "Jiangyu Su",
   nameAlt: "苏姜禹",
@@ -31,9 +33,10 @@ export const site = {
       honors: "Honors",
       notes: "Notes",
     },
-    interestsLabel: "Research Interests",
-    publicationsPlaceholder: "Coming soon.",
-    cv: "Curriculum Vitae (PDF)",
+    cv: "Curriculum vitae",
+    olderNews: "Earlier news",
+    lessNews: "Show less",
+    close: "Close",
     code: "Code",
     clickToZoom: "Click figure to enlarge",
     backToTop: "Back to top ↑",
@@ -61,10 +64,17 @@ export const site = {
     openreview: "https://openreview.net/profile?id=~Jiangyu_Su1",
   },
 
-  // Right column — About & Research Interests
+  // The first line highlights the research focus without repeating it in tags.
+  greeting: ["Hi, I’m ", "Jiangyu", "."],
   about: [
-    "I am an undergraduate student in Microelectronics at Fudan University. My interests center on computer architecture, digital IC design, and AI hardware acceleration — in particular, how algorithms, dataflows, and microarchitectures can be co-designed so models run efficiently on silicon.",
-    "In research, I have worked on physics-based compact modeling and simulation for 2D-material memristors, as well as Transformer-based causal inference and active experiment design. Alongside coursework, I am studying CS61C (computer architecture), MIT 6.5940 (efficient AI computing), CUDA programming, and GPU architecture. Outside of technical work, I enjoy magic, guitar, amateur astronomy, and swimming.",
+    "I’m a microelectronics undergraduate at Fudan University. My interests lie in ",
+    "computer architecture, AI accelerators, and hardware–software co-design.",
+    "I like exploring how to adapt models to the hardware we have and how to design hardware for the models we want to build.",
+  ],
+  personal: [
+    "Outside the lab, I enjoy playing ", { effect: "guitar", text: "guitar" },
+    ", ", { effect: "swim", text: "swimming" },
+    ", and practicing ", { effect: "magic", text: "magic" }, ".",
   ],
 
   interests: [
@@ -77,12 +87,19 @@ export const site = {
   // Right column — Recent News (keep 3–5 concise highlights)
   news: [
     {
-      date: "Nov. 2026",
-      text: "Awarded the National Scholarship and Outstanding Student at Fudan University.",
+      date: "Dec. 2026",
+      text: "My teammates and I open-sourced our five-stage RISC-V processor and TinyOS for the Basys3 FPGA.",
+      link: "#risc-v",
+      linkLabel: "Project",
+      extraLink: { href: riscCpuRepo, label: "GitHub" },
     },
     {
       date: "Nov. 2026",
-      text: "Completed the FPGA-based Tank Trouble system (Digital Logic Design Honors) and open-sourced the RTL.",
+      text: "I received the National Scholarship and Fudan’s Outstanding Student award.",
+    },
+    {
+      date: "Nov. 2026",
+      text: "I open-sourced Tank Trouble, a two-player FPGA game I built on my own.",
       link: "https://github.com/sjy0630/tank-battle",
       linkLabel: "GitHub",
     },
@@ -112,7 +129,7 @@ export const site = {
     },
   ],
 
-  // Right column — Publications (empty array shows "Coming soon.")
+  // Empty sections are hidden in both the page and navigation.
   publications: [],
 
   // Right column — Research
@@ -146,6 +163,16 @@ export const site = {
   // Right column — Selected Projects
   projects: [
     {
+      id: "risc-v",
+      title: "RISC-V CPU & TinyOS",
+      period: "Dec. 2026",
+      projectRole: "Team of three",
+      meta: "Digital Logic Design (Honors), Fudan University · Verilog, C, Basys3",
+      link: riscCpuRepo,
+      extraLink: { href: `${riscCpuRepo}/blob/main/docs/Architecture.md`, label: "Architecture (in Chinese)" },
+      desc: "Our three-person team built a five-stage RV32IM processor and a small multitasking operating system. From a serial terminal, we can load and run new C programs on the FPGA while other tasks keep running.",
+    },
+    {
       title: "AEC GPGPU: Custom 128-bit ISA GPGPU Design",
       period: "Jul. 2026",
       meta: "Agentic4Systems Summer School Contest (Track B) · Third Prize",
@@ -155,9 +182,10 @@ export const site = {
     {
       title: "Tank Trouble: FPGA-Based Two-Player Game System",
       period: "Fall 2026",
-      meta: "Digital Logic Design (Honors), Fudan University · Verilog, Vivado, Basys3 · Completed",
+      projectRole: "Individual project",
+      meta: "Digital Logic Design (Honors), Fudan University · Verilog, Vivado, Basys3",
       link: "https://github.com/sjy0630/tank-battle",
-      desc: "Designed a modular 25 MHz RTL game system on a Basys3 FPGA outputting 640×480@60Hz VGA. Implemented LFSR-seeded DFS maze generation with loop carving across three configurable map scales (12×9, 8×6, 6×4), ROM-based sprites with 32 tank orientations, fixed-point movement, combinational per-axis wall collision and bullet ricochet, and PS/2 & UART dual-player input.",
+      desc: "I designed and implemented the game in Verilog on a Basys3 FPGA, from random maze generation and two-player controls to collision detection and bullet ricochets. The 25 MHz design renders 32 tank orientations and outputs 640 × 480 video at 60 Hz over VGA.",
       figureCols: 2,
       pixelated: true,
       figures: [

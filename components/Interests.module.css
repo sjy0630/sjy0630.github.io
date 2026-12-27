@@ -1,0 +1,120 @@
+.hobby {
+  position: relative;
+  vertical-align: baseline;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  color: inherit;
+  white-space: nowrap;
+  text-decoration: underline dotted color-mix(in srgb, currentColor 45%, transparent);
+  text-underline-offset: .27em;
+}
+.hobby:is(:hover,:focus-visible) {
+  color: var(--accent);
+  text-decoration-color: transparent;
+}
+.flourish {
+  position: absolute;
+  pointer-events: none;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: .65em;
+  color: var(--accent);
+  opacity: 0;
+  animation: moment 1.55s ease both;
+}
+.flourish svg {
+  width: 100%;
+  height: 100%;
+  stroke: currentColor;
+  stroke-width: 1;
+  fill: none;
+  overflow: visible;
+}
+.flourish .wave { overflow: hidden; stroke-width: 1.4; }
+.strings { color: var(--warm); }
+.strings path { transform-box: fill-box; transform-origin: bottom; }
+.trick {
+  position: absolute;
+  left: 50%;
+  top: .15em;
+  width: 1.4em;
+  height: 1.95em;
+  margin-left: -.7em;
+  perspective: 140px;
+}
+.back, .ace {
+  position: absolute;
+  inset: 0;
+  border-radius: 3px;
+  box-shadow: 0 1px 3px #10223338;
+  border: 1px solid #d9d9d5;
+  transform-origin: 50% 95%;
+}
+.back {
+  background: repeating-linear-gradient(45deg, #406287 0 1px, #284863 1px 3px);
+  border: 1.5px solid #fff;
+  transform: rotate(var(--angle));
+}
+.back:first-child { --angle: -30deg; }
+.back:nth-child(2) { --angle: 30deg; }
+.ace {
+  display: grid;
+  place-items: center;
+  background: #fffefa;
+  color: #1e3853;
+  font-family: Georgia, "Segoe UI Symbol", serif;
+  line-height: 1;
+}
+.ace[data-red="true"] { color: #b03e41; }
+.ace::before, .ace::after {
+  content: "A";
+  position: absolute;
+  font: bold 7px Georgia, serif;
+}
+.ace::before { top: 1px; left: 1.5px; }
+.ace::after { right: 1.5px; bottom: 1px; transform: rotate(180deg); }
+@keyframes moment {
+  0%,100% { opacity: 0; }
+  10%,78% { opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hobby { transition: color .18s; }
+  .strings path { animation: pluck 1s ease-out both; }
+  .strings path:nth-child(2) { animation-delay: 90ms; }
+  .strings path:nth-child(3) { animation-delay: 180ms; }
+  .wave path { animation: ripple 1.55s linear; }
+  .trick { animation: deal 1.55s var(--ease) both; }
+  .back { animation: fan 1.55s var(--ease) both; }
+  .ace { animation: turn .52s .14s var(--ease) both; }
+}
+@keyframes pluck {
+  0%,100% { transform: scaleY(.03); }
+  9% { transform: scaleY(1); }
+  19% { transform: scaleY(-.75); }
+  29% { transform: scaleY(.55); }
+  39% { transform: scaleY(-.42); }
+  49% { transform: scaleY(.3); }
+  59% { transform: scaleY(-.23); }
+  69% { transform: scaleY(.15); }
+  79% { transform: scaleY(-.09); }
+}
+@keyframes ripple { to { transform: translateX(-40px); } }
+@keyframes deal {
+  0%,100% { transform: translateY(-5px) scale(.6); }
+  24%,80% { transform: translateY(0) scale(1); }
+}
+@keyframes fan {
+  0%,100% { transform: rotate(0); }
+  30%,75% { transform: rotate(var(--angle)); }
+}
+@keyframes turn {
+  from { transform: rotateY(-90deg); }
+  to { transform: rotateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flourish { animation: none; }
+  .hobby:is(:hover,:focus-visible,:active) .flourish { opacity: 1; }
+  .strings path { transform: scaleY(.05); }
+}

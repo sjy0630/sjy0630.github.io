@@ -55,68 +55,44 @@ function DocIcon() {
 export default function Sidebar({ site, cv }) {
   const s = site.socials || {};
   const links = [
-    { href: s.github, label: s.githubLabel || "GitHub", Icon: GitHubIcon },
+    { href: s.github, label: "GitHub", Icon: GitHubIcon },
     { href: s.orcid, label: "ORCID", Icon: OrcidIcon },
     { href: s.openreview, label: "OpenReview", Icon: OpenReviewIcon },
-    { href: cv, label: site.ui.cv, Icon: DocIcon },
   ];
   return (
-    <aside className="rise mb-10 border-b border-line pb-8 md:sticky md:top-24 md:mb-0 md:self-start md:border-b-0 md:pb-0">
-      <div className="flex items-center gap-4 sm:gap-5 md:block">
-        <Image
-          src="/images/portrait.webp"
-          alt={site.lang === "zh-CN" ? `${site.name}在维多利亚港` : `${site.name} at Victoria Harbour`}
-          width={540}
-          height={720}
-          loading="eager"
-          className="h-auto w-24 shrink-0 rounded-lg border border-line sm:w-28 md:mb-5 md:w-44"
-        />
-        <div className="min-w-0">
-          <h1 className="font-serif text-[28px] leading-tight tracking-tight text-foreground sm:text-[32px] md:text-[34px]">
-            {site.name}
+    <aside className="profile" aria-label={site.name}>
+      <div className="profile-identity">
+        <div className="portrait">
+          <Image
+            src="/images/portrait.webp"
+            alt={site.lang === "zh-CN" ? `${site.name}在维多利亚港` : `${site.name} at Victoria Harbour`}
+            width={540}
+            height={720}
+            loading="eager"
+          />
+        </div>
+        <div>
+          <h1 className="font-serif">{site.name}
+            {site.nameAlt && <span lang={site.nameAltLang}>{site.nameAlt}</span>}
           </h1>
-          {site.nameAlt ? (
-            <p lang={site.nameAltLang} className="mt-1 font-sans text-sm font-light text-muted sm:mt-1.5 sm:text-base">
-              {site.nameAlt}
-            </p>
-          ) : null}
-
-          <div className="mt-2.5 space-y-0.5 text-[13.5px] leading-relaxed md:mt-5 md:space-y-1 md:text-[14px]">
-            <p className="text-foreground/90">{site.role}</p>
-            <p className="text-muted">{site.affiliation}</p>
-          </div>
+          <p>{site.role}</p>
+          <p>{site.affiliation}</p>
+          {site.location && <p className="location"><LocationIcon />{site.location}</p>}
         </div>
       </div>
-
-      <ul className="mt-5 space-y-2.5 border-t border-line pt-5 text-[13.5px] leading-snug text-foreground/85 md:mt-6 md:space-y-3 md:pt-6">
-        {site.location ? (
-          <li className="flex items-start gap-2.5 text-muted">
-            <LocationIcon />
-            <span>{site.location}</span>
-          </li>
-        ) : null}
-        {s.email ? (
-          <li className="flex items-start gap-2.5">
-            <MailIcon />
-            <a href={`mailto:${s.email}`} className="break-all transition-colors hover:text-accent">
-              {s.email}
-            </a>
-          </li>
-        ) : null}
+      <div className="profile-links">
+        {s.email && <a className="email" href={`mailto:${s.email}`}><MailIcon />{s.email}</a>}
         {links.filter(({ href }) => href).map(({ href, label, Icon }) => (
-          <li key={href} className="flex items-start gap-2.5">
-            <Icon />
-            <a
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition-colors hover:text-accent"
-            >
-              {label}
-            </a>
-          </li>
+          <a key={href} href={href} target="_blank" rel="noopener noreferrer">
+            <Icon />{label}<span className="profile-arrow" aria-hidden="true">↗</span>
+          </a>
         ))}
-      </ul>
+        {cv && <a className="profile-cv" href={cv} aria-label={`${site.ui.cv} (PDF)`} target="_blank" rel="noopener noreferrer">
+          <DocIcon /><span className="cv-full">{site.ui.cv}</span>
+          <span className="cv-short">{site.lang === "zh-CN" ? "简历" : "CV"}</span>
+          <span className="cv-format">PDF</span>
+        </a>}
+      </div>
     </aside>
   );
 }

@@ -1,34 +1,35 @@
+import EntryLinks from "@/components/EntryLinks";
 import Section from "@/components/Section";
+
+function Updates({ items }) {
+  return (
+    <ul className="updates">
+      {items.map((item) => (
+        <li key={item.date + item.text}>
+          <span className="date font-mono">{item.date}</span>
+          <p>{item.text} <EntryLinks item={item} label={item.linkLabel} /></p>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default function News({ site }) {
   if (!site.news?.length) return null;
   return (
     <Section id="news" title={site.ui.sections.news}>
-      <ul className="space-y-2.5 text-[14.5px] leading-relaxed">
-        {site.news.map((item, i) => (
-          <li key={`${item.date}-${i}`} className="grid grid-cols-[5.75rem_1fr] gap-4">
-            <span className="font-mono text-xs leading-6 whitespace-nowrap text-muted">
-              {item.date}
-            </span>
-            <p className="text-foreground/90">
-              {item.text}
-              {item.link ? (
-                <>
-                  {" "}
-                  <a
-                    href={item.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="link text-[13.5px]"
-                  >
-                    {item.linkLabel || site.ui.code} ↗
-                  </a>
-                </>
-              ) : null}
-            </p>
-          </li>
-        ))}
-      </ul>
+      <Updates items={site.news.slice(0, 3)} />
+      {site.news.length > 3 && (
+        <details className="earlier">
+          <summary>
+            <span>{site.ui.olderNews}</span><span>{site.ui.lessNews}</span>
+            <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16">
+              <path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.6" />
+            </svg>
+          </summary>
+          <Updates items={site.news.slice(3)} />
+        </details>
+      )}
     </Section>
   );
 }

@@ -1,10 +1,10 @@
 export default function Section({ id, title, children }) {
   return (
-    <section id={id} className="scroll-mt-24">
-      <h2 className="border-b border-line pb-3 font-serif text-[22px] tracking-tight text-foreground">
+    <section id={id} aria-labelledby={`heading-${id}`} className="chapter">
+      <h2 id={`heading-${id}`} className="chapter-title font-serif" data-reveal="">
         {title}
       </h2>
-      <div className="mt-6">{children}</div>
+      {children}
     </section>
   );
 }
